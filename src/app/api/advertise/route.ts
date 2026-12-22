@@ -17,10 +17,10 @@ const advertiseSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(200),
   email: z.string().trim().max(254).email("Valid email is required"),
   business: z.string().trim().max(200).optional(),
-  phone: z.string().trim().max(50).optional(),
+  phone: z.string().trim().max(200).optional(),
   // The form sends an empty value when no package was picked.
   packageType: z.enum(["", "basic", "featured", "premium", "custom"]).optional(),
-  message: z.string().trim().min(1, "Message is required").max(5000),
+  message: z.string().trim().min(1, "Message is required").max(20_000),
 });
 
 export async function POST(req: Request) {
