@@ -73,7 +73,7 @@ const benefits = [
   {
     icon: Eye,
     title: "Increased Visibility",
-    description: "Get your business in front of thousands of local customers actively searching for services.",
+    description: "Get your business in front of people who are looking for water damage help in your area.",
   },
   {
     icon: TrendingUp,
@@ -89,27 +89,6 @@ const benefits = [
     icon: Zap,
     title: "More Leads",
     description: "Stand out from competitors and attract more customers to your business.",
-  },
-];
-
-const testimonials = [
-  {
-    name: "Sarah Johnson",
-    business: "RestorePro Water Damage",
-    quote: "Since upgrading to Featured Listing, we've seen a 40% increase in new customers finding us online.",
-    rating: 5,
-  },
-  {
-    name: "Mike Chen",
-    business: "Chen's Auto Repair",
-    quote: "The premium placement has been worth every penny. We're getting quality leads consistently.",
-    rating: 5,
-  },
-  {
-    name: "Emily Rodriguez",
-    business: "Rodriguez Home Services",
-    quote: "The analytics dashboard helps us understand our customers better. Great investment!",
-    rating: 5,
   },
 ];
 
@@ -184,7 +163,7 @@ export default function AdvertisePage() {
               Grow Your Business with Targeted Advertising
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Reach thousands of local customers actively searching for businesses like yours.
+              Reach homeowners who are looking for a water damage restoration company in your area.
               Choose from flexible advertising packages designed to boost your visibility and drive more leads.
             </p>
           </motion.div>
@@ -273,7 +252,7 @@ export default function AdvertisePage() {
                 Why Advertise with Us?
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Join hundreds of water damage restoration businesses nationwide that trust us to help them grow.
+                What a paid listing gives you.
               </p>
             </div>
 
@@ -300,47 +279,6 @@ export default function AdvertisePage() {
             </div>
           </CardContent>
         </Card>
-      </section>
-
-      {/* Testimonials */}
-      <section className="container mx-auto px-4 pb-12 lg:pb-16">
-        <div className="text-center space-y-4 mb-12">
-          <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
-            Success Stories
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            See what other businesses are saying about advertising with us.
-          </p>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3 max-w-6xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-            >
-              <Card className="border-border/60 bg-card/80 backdrop-blur h-full">
-                <CardContent className="p-6">
-                  <div className="flex items-center gap-1 mb-3">
-                    {Array.from({ length: testimonial.rating }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-blue-500 text-blue-500" />
-                    ))}
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-4 italic">
-                    &quot;{testimonial.quote}&quot;
-                  </p>
-                  <div>
-                    <p className="font-semibold text-foreground">{testimonial.name}</p>
-                    <p className="text-sm text-muted-foreground">{testimonial.business}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
       </section>
 
       {/* Contact Form */}

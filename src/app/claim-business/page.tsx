@@ -19,7 +19,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 
 const benefits = [
   {
@@ -225,29 +224,12 @@ export default function ClaimBusinessPage() {
               <div className="flex items-center justify-center gap-2">
                 <Users className="w-6 h-6 text-primary" />
                 <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
-                  Join Hundreds of Verified Businesses
+                  Is Your Business Listed?
                 </h2>
               </div>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Business owners across the United States trust us to help them manage their online presence
-                and connect with local customers.
+                Claiming is free. We check each claim by phone or email, usually within one or two days.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-6 pt-4">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-foreground">500+</div>
-                  <div className="text-sm text-muted-foreground">Businesses Claimed</div>
-                </div>
-                <Separator orientation="vertical" className="h-12" />
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-foreground">24-48hr</div>
-                  <div className="text-sm text-muted-foreground">Verification Time</div>
-                </div>
-                <Separator orientation="vertical" className="h-12" />
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-foreground">Free</div>
-                  <div className="text-sm text-muted-foreground">To Claim</div>
-                </div>
-              </div>
             </div>
           </CardContent>
         </Card>
