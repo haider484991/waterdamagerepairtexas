@@ -85,8 +85,8 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // Dashboard routes require authentication
-  if (pathname.startsWith("/dashboard")) {
+  // Dashboard routes require authentication, except the claim form: it only sends us an email
+  if (pathname.startsWith("/dashboard") && pathname !== "/dashboard/claim") {
     if (!session?.user) {
       const loginUrl = new URL("/login", request.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
