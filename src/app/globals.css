@@ -174,8 +174,8 @@
     @apply font-bold tracking-tight text-foreground;
   }
 
+  /* No span here: a span takes the color of its button or badge, or the text turns dark on blue. */
   p,
-  span,
   li {
     @apply text-foreground;
   }
