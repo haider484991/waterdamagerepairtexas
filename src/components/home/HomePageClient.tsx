@@ -481,8 +481,8 @@ export function HomePageClient({
               Own a Restoration Business?
             </h2>
             <p className="text-muted-foreground mb-8 text-lg">
-              Join trusted restoration companies already listed in our directory.
-              Claim your listing today and reach more customers nationwide.
+              Is your company already in our directory?
+              Claim its listing for free and tell us what to correct.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="w-full sm:w-auto">

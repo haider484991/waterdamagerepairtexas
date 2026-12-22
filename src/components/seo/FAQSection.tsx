@@ -87,7 +87,7 @@ export function generateWaterDamageFAQs(cityName?: string, regionName?: string, 
     },
     {
       question: `How do I add my water damage restoration business to the ${location} directory?`,
-      answer: `Business owners can easily submit their water damage restoration company, mold remediation service, or flood cleanup business through our "Add Business" page. We'll review your submission and add it to our directory. Verified business owners can claim their listings to manage information, respond to reviews, and access analytics.`,
+      answer: `Business owners can easily submit their water damage restoration company, mold remediation service, or flood cleanup business through our "Add Business" page. We'll review your submission and add it to our directory. Owners can also claim their listing for free and tell us what to correct.`,
     },
   ];
 }

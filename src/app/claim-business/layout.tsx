@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Claim Your Business – Verify Ownership",
+  title: "Claim Your Business Listing",
   description:
-    "Claim your business listing on Water Damage Repair USA to manage your profile, respond to reviews, and reach more customers. Verify ownership today.",
+    "Own or manage a water damage restoration company? Claim its listing on Water Damage Repair USA for free and tell us what to correct. No account needed.",
 };
 
 export default function ClaimBusinessLayout({

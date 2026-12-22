@@ -1,103 +1,77 @@
 "use client";
 
-import { useSession } from "next-auth/react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { Metadata } from "next";
-import {
-  Building2,
-  CheckCircle2,
-  Shield,
-  BarChart3,
-  MessageSquare,
-  Star,
-  ArrowRight,
-  Users,
-  TrendingUp,
-  FileText,
-} from "lucide-react";
+import { ArrowRight, Building2, ClipboardList, Gift, PencilLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
 const benefits = [
   {
-    icon: Shield,
-    title: "Verify Your Business",
-    description: "Establish credibility and trust with verified business information that customers can rely on.",
+    icon: PencilLine,
+    title: "Correct Your Listing",
+    description: "Tell us if your phone number, hours, website or address is wrong or missing.",
   },
   {
-    icon: BarChart3,
-    title: "Access Analytics",
-    description: "Get insights into how customers find and interact with your business listing.",
+    icon: Gift,
+    title: "Free",
+    description: "Claiming a listing costs nothing.",
   },
   {
-    icon: MessageSquare,
-    title: "Respond to Reviews",
-    description: "Engage with customers by responding to reviews and building your online reputation.",
-  },
-  {
-    icon: FileText,
-    title: "Update Information",
-    description: "Keep your business hours, contact info, and description accurate and up-to-date.",
-  },
-  {
-    icon: Star,
-    title: "Featured Placement",
-    description: "Increase visibility with featured placement in search results and category pages.",
-  },
-  {
-    icon: TrendingUp,
-    title: "Boost Discoverability",
-    description: "Improve your search rankings and make it easier for customers to find you.",
+    icon: ClipboardList,
+    title: "No Account Needed",
+    description: "Pick your listing and fill in one short form.",
   },
 ];
 
 const steps = [
   {
     number: 1,
-    title: "Find Your Business",
-    description: "Search for your business in our directory or add it if it's not listed yet.",
+    title: "Find Your Listing",
+    description: "Search for your business by name, or press \"Claim this listing\" on its page.",
   },
   {
     number: 2,
-    title: "Verify Ownership",
-    description: "Complete a simple verification process to confirm you're authorized to manage the listing.",
+    title: "Tell Us Who You Are",
+    description: "Give us your name, your role, a phone number and an email address.",
   },
   {
     number: 3,
-    title: "Claim & Manage",
-    description: "Start managing your business profile, responding to reviews, and accessing analytics.",
+    title: "We Check Your Claim",
+    description: "We may call or email you with a question.",
   },
 ];
 
 const faqs = [
   {
-    question: "How long does the verification process take?",
-    answer: "Most verification requests are processed within 24-48 hours. We'll contact you via phone or email to verify your ownership.",
+    question: "How long does it take?",
+    answer: "We check every claim by hand, so there is no fixed time.",
   },
   {
     question: "Is there a cost to claim my business?",
-    answer: "No, claiming your business is completely free. You can manage your basic listing at no charge.",
+    answer: "No, claiming your business is free.",
   },
   {
     question: "What information do I need to provide?",
-    answer: "You'll need to provide your business role, contact phone number, and email address. We may call to verify your claim.",
+    answer: "Your name, your role in the business, a phone number and an email address. We may call to verify your claim.",
+  },
+  {
+    question: "Can I change the address, phone number or hours myself?",
+    answer: "Not on the site. Write the right details in the notes of your claim and we can correct them.",
   },
   {
     question: "Can I claim multiple businesses?",
-    answer: "Yes, if you own or manage multiple businesses, you can claim each one separately through your account.",
+    answer: "Yes. If you own or manage more than one, send one claim for each listing.",
   },
   {
-    question: "What if my business is already claimed?",
-    answer: "If your business is already claimed by someone else, please contact our support team with proof of ownership.",
+    question: "What if my business is not listed?",
+    answer: "Send us its name and address through the contact page.",
   },
 ];
 
 export default function ClaimBusinessPage() {
-  const { data: session } = useSession();
-  const claimUrl = session ? "/dashboard/claim" : "/login?callbackUrl=/dashboard/claim";
-
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
@@ -115,15 +89,15 @@ export default function ClaimBusinessPage() {
               Claim Your Business
             </Badge>
             <h1 className="text-4xl md:text-5xl font-bold leading-tight text-foreground">
-              Take Control of Your Business Listing
+              Claim Your Business Listing
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Claim your business to verify ownership, update information, respond to reviews,
-              and access valuable insights about how customers find you.
+              Do you own or manage a water damage restoration company? Tell us which listing is yours
+              and what we should correct.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <Button asChild size="lg" className="btn-primary">
-                <Link href={claimUrl}>
+                <Link href="/dashboard/claim">
                   Claim Your Business
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
@@ -140,16 +114,11 @@ export default function ClaimBusinessPage() {
       <section className="container mx-auto px-4 pb-12 lg:pb-16">
         <Card className="border-border/60 bg-card/80 backdrop-blur">
           <CardContent className="p-8 lg:p-10 space-y-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
-                Why Claim Your Business?
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Unlock powerful tools to manage your online presence and connect with customers.
-              </p>
-            </div>
+            <h2 className="text-center text-2xl md:text-3xl font-semibold text-foreground">
+              Why Claim Your Business?
+            </h2>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-3">
               {benefits.map((benefit, index) => {
                 const Icon = benefit.icon;
                 return (
@@ -181,7 +150,7 @@ export default function ClaimBusinessPage() {
             How It Works
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Claiming your business is quick and easy. Follow these simple steps to get started.
+            All you need is one short form.
           </p>
         </div>
 
@@ -214,25 +183,6 @@ export default function ClaimBusinessPage() {
             </motion.div>
           ))}
         </div>
-      </section>
-
-      {/* Social Proof */}
-      <section className="container mx-auto px-4 pb-12 lg:pb-16">
-        <Card className="border-border/60 bg-card/80 backdrop-blur">
-          <CardContent className="p-8 lg:p-10">
-            <div className="text-center space-y-6">
-              <div className="flex items-center justify-center gap-2">
-                <Users className="w-6 h-6 text-primary" />
-                <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
-                  Is Your Business Listed?
-                </h2>
-              </div>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Claiming is free. We check each claim by phone or email, usually within one or two days.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
       </section>
 
       {/* FAQs */}
@@ -275,11 +225,11 @@ export default function ClaimBusinessPage() {
               Ready to Claim Your Business?
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Get started today and take control of your business listing. It's free and takes just a few minutes.
+              It is free, and the form takes a few minutes.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Button asChild size="lg" className="btn-primary">
-                <Link href={claimUrl}>
+                <Link href="/dashboard/claim">
                   Claim Your Business Now
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>

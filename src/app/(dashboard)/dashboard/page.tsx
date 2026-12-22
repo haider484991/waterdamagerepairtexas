@@ -422,7 +422,7 @@ export default function DashboardPage() {
               <Building2 className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-semibold mb-2">No claimed businesses</h3>
               <p className="text-muted-foreground mb-4">
-                Own a water damage restoration business? Claim your listing to manage it.
+                Own a water damage restoration business? Claiming its listing is free.
               </p>
               <Button asChild>
                 <Link href="/dashboard/claim">Claim a Business</Link>
